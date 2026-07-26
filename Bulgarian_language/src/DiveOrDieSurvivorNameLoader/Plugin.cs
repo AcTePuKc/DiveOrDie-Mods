@@ -22,7 +22,7 @@ public sealed class Plugin : BaseUnityPlugin
     private readonly Dictionary<string, List<string>> namePools =
         new Dictionary<string, List<string>>(StringComparer.Ordinal);
     private Harmony harmony;
-    private bool applied;
+    private object appliedDatabase;
     private static bool fontOverrideLogged;
     private static Plugin Instance { get; set; }
 
@@ -40,12 +40,25 @@ public sealed class Plugin : BaseUnityPlugin
         var awake = gameDatabaseType == null ? null : AccessTools.Method(gameDatabaseType, "Awake");
         if (awake != null)
             harmony.Patch(awake, postfix: new HarmonyMethod(typeof(Plugin), nameof(GameDatabase_Awake_Postfix)));
+        else
+            Logger.LogWarning("Could not find GameDatabase.Awake; survivor names will be retried from GenerateName.");
+
+        var survivorGeneratorType = AccessTools.TypeByName("SurvivorGenerator");
+        var generateName = survivorGeneratorType == null
+            ? null
+            : AccessTools.Method(survivorGeneratorType, "GenerateName");
+        if (generateName != null)
+            harmony.Patch(generateName, prefix: new HarmonyMethod(typeof(Plugin), nameof(SurvivorGenerator_GenerateName_Prefix)));
+        else
+            Logger.LogWarning("Could not find SurvivorGenerator.GenerateName; only the GameDatabase.Awake hook is available.");
+
+        Logger.LogInfo($"Survivor name hooks ready: databaseType={(gameDatabaseType == null ? "missing" : gameDatabaseType.FullName)}, generatorType={(survivorGeneratorType == null ? "missing" : survivorGeneratorType.FullName)}.");
 
         var database = gameDatabaseType == null
             ? null
             : AccessTools.Property(gameDatabaseType, "Instance")?.GetValue(null);
         if (database != null)
-            ApplyNamePools(database);
+            ApplyNamePools(database, "plugin Awake");
     }
 
     private void PatchLocalizedFontLoaders()
@@ -128,12 +141,37 @@ public sealed class Plugin : BaseUnityPlugin
     private static void GameDatabase_Awake_Postfix(object __instance)
     {
         if (!ReferenceEquals(Instance, null) && __instance != null)
-            Instance.ApplyNamePools(__instance);
+            Instance.ApplyNamePools(__instance, "GameDatabase.Awake");
     }
 
-    private void ApplyNamePools(object database)
+    private static void SurvivorGenerator_GenerateName_Prefix()
     {
-        if (applied || database == null || namePools.Count != 3)
+        if (ReferenceEquals(Instance, null))
+            return;
+
+        try
+        {
+            var databaseType = AccessTools.TypeByName("GameDatabase");
+            var database = databaseType == null
+                ? null
+                : AccessTools.Property(databaseType, "Instance")?.GetValue(null);
+            if (database != null)
+                Instance.ApplyNamePools(database, "SurvivorGenerator.GenerateName");
+            else
+                Instance.Logger.LogWarning("GenerateName ran before GameDatabase.Instance was available.");
+        }
+        catch (Exception ex)
+        {
+            Instance.Logger.LogWarning($"Could not inspect GameDatabase before GenerateName: {ex.GetBaseException().Message}");
+        }
+    }
+
+    private void ApplyNamePools(object database, string source)
+    {
+        if (database == null || namePools.Count != 3)
+            return;
+
+        if (ReferenceEquals(appliedDatabase, database))
             return;
 
         try
@@ -161,8 +199,8 @@ public sealed class Plugin : BaseUnityPlugin
                     values.Add(value);
             }
 
-            applied = true;
-            Logger.LogInfo($"Applied survivor names: male={namePools["MALE_NAMES"].Count}, female={namePools["FEMALE_NAMES"].Count}, surnames={namePools["SURNAMES"].Count}.");
+            appliedDatabase = database;
+            Logger.LogInfo($"Applied survivor names from {source}: male={namePools["MALE_NAMES"].Count}, female={namePools["FEMALE_NAMES"].Count}, surnames={namePools["SURNAMES"].Count}.");
         }
         catch (Exception ex)
         {

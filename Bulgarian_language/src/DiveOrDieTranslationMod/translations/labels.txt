@@ -238,7 +238,7 @@ itemDesc_Flechette=Перфектно оформена за хидродинам
 itemDesc_HealingBalm=Възстановява 15 точки здраве. Използването му отнема няколко секунди. Използва се и за лечение на определени състояния в лечебницата.
 itemDesc_Flare=Осветява околността за 1 минута.
 itemDesc_Flashlight=Обикновен фенер. Нека утешителната му искра осветява пътя ти през бездната.
-itemDesc_Rucksack=Проста водоустойчива раница, изтъкана от лек материал. Увеличава товароносимостта.\n+4.0kg
+itemDesc_Rucksack=Проста водоустойчива раница, изтъкана от лек материал. Увеличава товароносимостта.\n+4.0кг.
 itemDesc_OxygenTank=Кислород. Ще ти потрябва.\n+90 O2
 itemDesc_DivingKnife=Макар изработката и завършекът му да са аматьорски, острието лесно прерязва растения и тъкан.
 itemDesc_Aluminium=Универсален лек метал, използван за най-различни изработки. Използва се за изработка на най-различни предмети.
@@ -562,7 +562,7 @@ dialogue_Intro_0=Тъй, знаех си, че ще наминеш.
 dialogue_Intro_1=Последната буря направо помете лагера.<br>Отнесе мнозина от нашите.
 dialogue_Intro_2=Помете и водача ни — нека приливите отнесат душата му.
 dialogue_Intro_3=Значи сега ти командваш.<br>Всички сме в твоите ръце, искаме или не.
-dialogue_Intro_4=Хранителните запаси са свършили, а на празен стомах хората не могат да мислят трезво.
+dialogue_Intro_4=Хранителните запаси са на свършване, а на празен стомах хората не могат да мислят трезво.
 dialogue_Intro_5=Най-добре да се потопим в Бездънните води и да видим дали днес са благосклонни.
 dialogue_Intro_6=Защо не изпратим стария Солтман? Горкият не е останал с много за даване...
 dialogue_AfterDive1_0=Старата вкаменелост се върна цяла, а?<br>Дълбините май са решили да бъдат милостиви…
@@ -1136,27 +1136,27 @@ trait_AdrenalineRush=<link="traitDesc_AdrenalineRush">Прилив на адре
 trait_Apnea_2=<link="traitDesc_Apnea_2">Апнея II</link>
 trait_BloodFrenzy=<link="traitDesc_BloodFrenzy">Кръвна ярост</link>
 trait_Bookkeeping_4=<link="traitDesc_Bookkeeping_4">Счетоводство IV</link>
-trait_Calm=<link="traitDesc_Calm">Спокоен</link>
-trait_Coward=<link="traitDesc_Coward">Страхливец</link>
-trait_Cripple=<link="traitDesc_Cripple">Осакатен</link>
-trait_Dextrous=<link="traitDesc_Dextrous">Сръчен</link>
-trait_DroughtBlessed=<link="traitDesc_DroughtBlessed">Благословен от сушата</link>
+trait_Calm=<link="traitDesc_Calm">Спокойствие</link>
+trait_Coward=<link="traitDesc_Coward">Страхливост</link>
+trait_Cripple=<link="traitDesc_Cripple">Недъг</link>
+trait_Dextrous=<link="traitDesc_Dextrous">Сръчност</link>
+trait_DroughtBlessed=<link="traitDesc_DroughtBlessed">Благословение от сушата</link>
 trait_Fishing_2=<link="traitDesc_Fishing_2">Риболов II</link>
 trait_Fishing_3=<link="traitDesc_Fishing_3">Риболов III</link>
 trait_GunHandling_1=<link="traitDesc_GunHandling_1">Боравене с оръжие I</link>
 trait_GunHandling_2=<link="traitDesc_GunHandling_2">Боравене с оръжие II</link>
 trait_GunHandling_3=<link="traitDesc_GunHandling_3">Боравене с оръжие III</link>
-trait_HardWorking=<link="traitDesc_HardWorking">Работлив</link>
-trait_Hunter_2=<link="traitDesc_Hunter_2">Ловец II</link>
+trait_HardWorking=<link="traitDesc_HardWorking">Трудолюбие</link>
+trait_Hunter_2=<link="traitDesc_Hunter_2">Ловуване II</link>
 trait_ImaginaryFriend=<link="traitDesc_ImaginaryFriend">Въображаем приятел</link>
 trait_MarineEngineering_1=<link="traitDesc_MarineEngineering_1">Морско инженерство I</link>
 trait_Mechanics_1=<link="traitDesc_Mechanics_1">Механика I</link>
 trait_Medecine_2=<link="traitDesc_Medecine_2">Медицина II</link>
-trait_ShortSighted=<link="traitDesc_ShortSighted">Късоглед</link>
+trait_ShortSighted=<link="traitDesc_ShortSighted">Късогледство</link>
 trait_Sobriety=<link="traitDesc_Sobriety">Трезвеност</link>
 trait_Survivalist_2=<link="traitDesc_Survivalist_2">Оцеляване II</link>
 trait_Swimming_4=<link="traitDesc_Swimming_4">Плуване IV</link>
-trait_Unstable=<link="traitDesc_Unstable">Нестабилен</link>
+trait_Unstable=<link="traitDesc_Unstable">Нестабилност</link>
 
 # General interface labels
 label_commit=Потвърди
@@ -1228,7 +1228,7 @@ label_hard=Трудна
 label_tributeDisabled=Даровете са недостъпни при тази трудност.
 label_memorialTributes=Дарове
 label_memorialListOfDead=Мъртвите
-label_rename=Преименувай
+label_rename=Промени име
 label_none=Няма
 label_idols=Идоли
 label_rebindKeys=Промени клавишите
