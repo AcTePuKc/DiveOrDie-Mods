@@ -38,6 +38,10 @@ jobs:
             $tag = "${{ inputs.tag }}"
           }
 
+          if ($tag -match '^\d+\.\d+\.\d+$') {
+            $tag = "skip-intro-v$tag"
+          }
+
           if ($tag -notmatch '^skip-intro-v\d+\.\d+\.\d+$') {
             throw "Expected a Skip Intro release tag such as skip-intro-v0.1.0, got '$tag'."
           }
