@@ -72,7 +72,7 @@ jobs:
           filename: ${{ steps.download.outputs.asset_path }}
           version: ${{ steps.release.outputs.version }}
           display_name: DiveOrDie Skip Intro ${{ steps.release.outputs.version }}
-          description: ${{ steps.release.outputs.tag }} release from GitHub.
+          description: Skip Intro mod for DIVE or DIE - Children of Rain. Skips the startup splash videos and intro sequence so returning players can reach the menu faster.
           file_category: main
           archive_existing_file: true
           primary_mod_manager_download: true
