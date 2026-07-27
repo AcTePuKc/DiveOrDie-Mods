@@ -1,0 +1,76 @@
+name: Publish Skip Intro to Nexus
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: GitHub release tag to publish
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nexus-skip-intro-${{ github.event.release.tag_name || inputs.tag }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: ${{ github.event_name == 'workflow_dispatch' || startsWith(github.event.release.tag_name, 'skip-intro-v') }}
+    runs-on: windows-latest
+    env:
+      REPOSITORY: AcTePuKc/DiveOrDie-Mods
+
+    steps:
+      - name: Resolve GitHub release
+        id: release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ("${{ github.event_name }}" -eq "release") {
+            $tag = "${{ github.event.release.tag_name }}"
+          }
+          else {
+            $tag = "${{ inputs.tag }}"
+          }
+
+          if ($tag -notmatch '^skip-intro-v\d+\.\d+\.\d+$') {
+            throw "Expected a Skip Intro release tag such as skip-intro-v0.1.0, got '$tag'."
+          }
+
+          $release = gh release view $tag --repo $env:REPOSITORY --json tagName,body | ConvertFrom-Json
+          $version = $release.tagName -replace '^skip-intro-v', ''
+          "tag=$($release.tagName)" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+          "version=$version" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+          $release.body | Out-File -FilePath release-notes.md -Encoding utf8
+
+      - name: Download release archive
+        id: download
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          New-Item -ItemType Directory -Force -Path .\release-download | Out-Null
+          gh release download "${{ steps.release.outputs.tag }}" --repo $env:REPOSITORY --pattern "DiveOrDieSkipIntro-*.zip" --dir .\release-download
+          $archives = @(Get-ChildItem -LiteralPath .\release-download -Filter "DiveOrDieSkipIntro-*.zip")
+          if ($archives.Count -ne 1) { throw "Expected exactly one Skip Intro archive, found $($archives.Count)." }
+          "asset_path=$($archives[0].FullName)" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+
+      - name: Publish to Nexus Mods
+        uses: Nexus-Mods/upload-action@v1.0.0-beta.7
+        with:
+          api_key: ${{ secrets.NEXUS_API_KEY }}
+          file_group_id: ${{ secrets.NEXUS_FILE_GROUP_ID_SI }}
+          filename: ${{ steps.download.outputs.asset_path }}
+          version: ${{ steps.release.outputs.version }}
+          display_name: DiveOrDie Skip Intro ${{ steps.release.outputs.version }}
+          description: ${{ steps.release.outputs.tag }} release from GitHub.
+          file_category: main
+          archive_existing_file: true
+          primary_mod_manager_download: true
+          allow_mod_manager_download: true
+          show_requirements_pop_up: false
