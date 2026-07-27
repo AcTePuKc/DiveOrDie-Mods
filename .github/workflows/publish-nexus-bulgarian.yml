@@ -38,6 +38,10 @@ jobs:
             $tag = "${{ inputs.tag }}"
           }
 
+          if ($tag -match '^\d+\.\d+\.\d+$') {
+            $tag = "bulgarian-language-v$tag"
+          }
+
           if ($tag -notmatch '^bulgarian-language-v\d+\.\d+\.\d+$') {
             throw "Expected a Bulgarian release tag such as bulgarian-language-v0.1.1, got '$tag'."
           }
