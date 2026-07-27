@@ -31,7 +31,6 @@ Copy-Item -LiteralPath (Join-Path $modRoot "build\DiveOrDieTranslationMod\DiveOr
 Copy-Item -LiteralPath (Join-Path $modRoot "src\DiveOrDieTranslationMod\translations\labels.txt") -Destination (Join-Path $pluginDir "labels.txt") -Force
 Copy-Item -LiteralPath (Join-Path $modRoot "src\DiveOrDieTranslationMod\translations\survivor-names.json") -Destination (Join-Path $pluginDir "survivor-names.json") -Force
 Copy-Item -LiteralPath (Join-Path $modRoot "config\actepukc.diveordie.translationbulgarian.cfg") -Destination $configDir -Force
-Copy-Item -LiteralPath (Join-Path $modRoot "scripts\reset-language-before-disable.ps1") -Destination $stagingRoot -Force
 Copy-Item -LiteralPath (Join-Path $modRoot "UNINSTALL.md") -Destination $stagingRoot -Force
 
 New-Item -ItemType Directory -Force -Path $OutputDir | Out-Null
